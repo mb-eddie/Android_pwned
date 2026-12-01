@@ -2,8 +2,8 @@
 
 | # | Vulnerability | Write-up | Artifacts |
 |---|---|---|---|
-| 1 | root-detection | [writeup](root-detection/writeup.md) | [artifacts](root-detection/artifacts/) |
-| 2 | secure-flag-bypass | [writeup](secure-flag-bypass/writeup.md) | [artifacts](secure-flag-bypass/artifacts/) |
+| 1 | root-detection | [writeup](root-detection/Writeup.md) | [artifacts](root-detection/artifacts/) |
+| 2 | secure-flag-bypass | [writeup](secure-flag-bypass/Writeup.md) | [artifacts](secure-flag-bypass/artifacts/) |
 
 ## Links
 - LinkedIn:
