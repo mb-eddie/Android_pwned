@@ -1,0 +1,10 @@
+#Sun Dec 13 09:14:54 UTC 2026
+base.0=/home/redkite/Projects/Android_pwned/allsafe/weeks/week-05-deep-link-broadcast-receiver/insecure-broadcast-receiver/artifacts/note-intercept-poc/app/build/intermediates/dex/debug/mergeExtDexDebug/classes.dex
+base.1=/home/redkite/Projects/Android_pwned/allsafe/weeks/week-05-deep-link-broadcast-receiver/insecure-broadcast-receiver/artifacts/note-intercept-poc/app/build/intermediates/dex/debug/mergeProjectDexDebug/0/classes.dex
+base.2=/home/redkite/Projects/Android_pwned/allsafe/weeks/week-05-deep-link-broadcast-receiver/insecure-broadcast-receiver/artifacts/note-intercept-poc/app/build/intermediates/dex/debug/mergeProjectDexDebug/9/classes.dex
+path.0=classes.dex
+path.1=0/classes.dex
+path.2=9/classes.dex
+renamed.0=classes.dex
+renamed.1=classes2.dex
+renamed.2=classes3.dex

@@ -1,0 +1,103 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.poc.noteintercept"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="24"
+9        android:targetSdkVersion="29" />
+10
+11    <uses-permission android:name="android.permission.INTERNET" />
+11-->/home/redkite/Projects/Android_pwned/allsafe/weeks/week-05-deep-link-broadcast-receiver/insecure-broadcast-receiver/artifacts/note-intercept-poc/app/src/main/AndroidManifest.xml:4:5-67
+11-->/home/redkite/Projects/Android_pwned/allsafe/weeks/week-05-deep-link-broadcast-receiver/insecure-broadcast-receiver/artifacts/note-intercept-poc/app/src/main/AndroidManifest.xml:4:22-64
+12
+13    <permission
+13-->[androidx.core:core:1.12.0] /home/redkite/.gradle/caches/transforms-3/ffcf09bf8e38693d77e6db9632c3d1a3/transformed/core-1.12.0/AndroidManifest.xml:22:5-24:47
+14        android:name="com.poc.noteintercept.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+14-->[androidx.core:core:1.12.0] /home/redkite/.gradle/caches/transforms-3/ffcf09bf8e38693d77e6db9632c3d1a3/transformed/core-1.12.0/AndroidManifest.xml:23:9-81
+15        android:protectionLevel="signature" />
+15-->[androidx.core:core:1.12.0] /home/redkite/.gradle/caches/transforms-3/ffcf09bf8e38693d77e6db9632c3d1a3/transformed/core-1.12.0/AndroidManifest.xml:24:9-44
+16
+17    <uses-permission android:name="com.poc.noteintercept.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+17-->[androidx.core:core:1.12.0] /home/redkite/.gradle/caches/transforms-3/ffcf09bf8e38693d77e6db9632c3d1a3/transformed/core-1.12.0/AndroidManifest.xml:26:5-97
+17-->[androidx.core:core:1.12.0] /home/redkite/.gradle/caches/transforms-3/ffcf09bf8e38693d77e6db9632c3d1a3/transformed/core-1.12.0/AndroidManifest.xml:26:22-94
+18
+19    <application
+19-->/home/redkite/Projects/Android_pwned/allsafe/weeks/week-05-deep-link-broadcast-receiver/insecure-broadcast-receiver/artifacts/note-intercept-poc/app/src/main/AndroidManifest.xml:6:5-37:19
+20        android:allowBackup="false"
+20-->/home/redkite/Projects/Android_pwned/allsafe/weeks/week-05-deep-link-broadcast-receiver/insecure-broadcast-receiver/artifacts/note-intercept-poc/app/src/main/AndroidManifest.xml:7:9-36
+21        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+21-->[androidx.core:core:1.12.0] /home/redkite/.gradle/caches/transforms-3/ffcf09bf8e38693d77e6db9632c3d1a3/transformed/core-1.12.0/AndroidManifest.xml:28:18-86
+22        android:debuggable="true"
+23        android:extractNativeLibs="false"
+24        android:icon="@android:mipmap/sym_def_app_icon"
+24-->/home/redkite/Projects/Android_pwned/allsafe/weeks/week-05-deep-link-broadcast-receiver/insecure-broadcast-receiver/artifacts/note-intercept-poc/app/src/main/AndroidManifest.xml:9:9-56
+25        android:label="Note Intercept PoC"
+25-->/home/redkite/Projects/Android_pwned/allsafe/weeks/week-05-deep-link-broadcast-receiver/insecure-broadcast-receiver/artifacts/note-intercept-poc/app/src/main/AndroidManifest.xml:8:9-43
+26        android:theme="@android:style/Theme.Material.Light" >
+26-->/home/redkite/Projects/Android_pwned/allsafe/weeks/week-05-deep-link-broadcast-receiver/insecure-broadcast-receiver/artifacts/note-intercept-poc/app/src/main/AndroidManifest.xml:10:9-60
+27        <activity
+27-->/home/redkite/Projects/Android_pwned/allsafe/weeks/week-05-deep-link-broadcast-receiver/insecure-broadcast-receiver/artifacts/note-intercept-poc/app/src/main/AndroidManifest.xml:12:9-19:20
+28            android:name="com.poc.noteintercept.MainActivity"
+28-->/home/redkite/Projects/Android_pwned/allsafe/weeks/week-05-deep-link-broadcast-receiver/insecure-broadcast-receiver/artifacts/note-intercept-poc/app/src/main/AndroidManifest.xml:13:13-41
+29            android:exported="true" >
+29-->/home/redkite/Projects/Android_pwned/allsafe/weeks/week-05-deep-link-broadcast-receiver/insecure-broadcast-receiver/artifacts/note-intercept-poc/app/src/main/AndroidManifest.xml:14:13-36
+30            <intent-filter>
+30-->/home/redkite/Projects/Android_pwned/allsafe/weeks/week-05-deep-link-broadcast-receiver/insecure-broadcast-receiver/artifacts/note-intercept-poc/app/src/main/AndroidManifest.xml:15:13-18:29
+31                <action android:name="android.intent.action.MAIN" />
+31-->/home/redkite/Projects/Android_pwned/allsafe/weeks/week-05-deep-link-broadcast-receiver/insecure-broadcast-receiver/artifacts/note-intercept-poc/app/src/main/AndroidManifest.xml:16:17-69
+31-->/home/redkite/Projects/Android_pwned/allsafe/weeks/week-05-deep-link-broadcast-receiver/insecure-broadcast-receiver/artifacts/note-intercept-poc/app/src/main/AndroidManifest.xml:16:25-66
+32
+33                <category android:name="android.intent.category.LAUNCHER" />
+33-->/home/redkite/Projects/Android_pwned/allsafe/weeks/week-05-deep-link-broadcast-receiver/insecure-broadcast-receiver/artifacts/note-intercept-poc/app/src/main/AndroidManifest.xml:17:17-77
+33-->/home/redkite/Projects/Android_pwned/allsafe/weeks/week-05-deep-link-broadcast-receiver/insecure-broadcast-receiver/artifacts/note-intercept-poc/app/src/main/AndroidManifest.xml:17:27-74
+34            </intent-filter>
+35        </activity>
+36
+37        <!--
+38          This receiver deliberately mirrors the action string AllSafe's
+39          InsecureBroadcastReceiver challenge broadcasts to. Because AllSafe
+40          resolves targets via queryBroadcastReceivers() on an implicit
+41          intent instead of addressing itself explicitly (setPackage) or
+42          guarding with a signature permission, ANY app declaring this
+43          action in its manifest - like this one - gets the broadcast.
+44        -->
+45        <receiver
+45-->/home/redkite/Projects/Android_pwned/allsafe/weeks/week-05-deep-link-broadcast-receiver/insecure-broadcast-receiver/artifacts/note-intercept-poc/app/src/main/AndroidManifest.xml:29:9-35:20
+46            android:name="com.poc.noteintercept.NoteInterceptReceiver"
+46-->/home/redkite/Projects/Android_pwned/allsafe/weeks/week-05-deep-link-broadcast-receiver/insecure-broadcast-receiver/artifacts/note-intercept-poc/app/src/main/AndroidManifest.xml:30:13-50
+47            android:exported="true" >
+47-->/home/redkite/Projects/Android_pwned/allsafe/weeks/week-05-deep-link-broadcast-receiver/insecure-broadcast-receiver/artifacts/note-intercept-poc/app/src/main/AndroidManifest.xml:31:13-36
+48            <intent-filter>
+48-->/home/redkite/Projects/Android_pwned/allsafe/weeks/week-05-deep-link-broadcast-receiver/insecure-broadcast-receiver/artifacts/note-intercept-poc/app/src/main/AndroidManifest.xml:32:13-34:29
+49                <action android:name="infosecadventures.allsafe.action.PROCESS_NOTE" />
+49-->/home/redkite/Projects/Android_pwned/allsafe/weeks/week-05-deep-link-broadcast-receiver/insecure-broadcast-receiver/artifacts/note-intercept-poc/app/src/main/AndroidManifest.xml:33:17-88
+49-->/home/redkite/Projects/Android_pwned/allsafe/weeks/week-05-deep-link-broadcast-receiver/insecure-broadcast-receiver/artifacts/note-intercept-poc/app/src/main/AndroidManifest.xml:33:25-85
+50            </intent-filter>
+51        </receiver>
+52
+53        <provider
+53-->[androidx.emoji2:emoji2:1.2.0] /home/redkite/.gradle/caches/transforms-3/c5c5fc30c4fb88a7671548ef934969e6/transformed/emoji2-1.2.0/AndroidManifest.xml:24:9-32:20
+54            android:name="androidx.startup.InitializationProvider"
+54-->[androidx.emoji2:emoji2:1.2.0] /home/redkite/.gradle/caches/transforms-3/c5c5fc30c4fb88a7671548ef934969e6/transformed/emoji2-1.2.0/AndroidManifest.xml:25:13-67
+55            android:authorities="com.poc.noteintercept.androidx-startup"
+55-->[androidx.emoji2:emoji2:1.2.0] /home/redkite/.gradle/caches/transforms-3/c5c5fc30c4fb88a7671548ef934969e6/transformed/emoji2-1.2.0/AndroidManifest.xml:26:13-68
+56            android:exported="false" >
+56-->[androidx.emoji2:emoji2:1.2.0] /home/redkite/.gradle/caches/transforms-3/c5c5fc30c4fb88a7671548ef934969e6/transformed/emoji2-1.2.0/AndroidManifest.xml:27:13-37
+57            <meta-data
+57-->[androidx.emoji2:emoji2:1.2.0] /home/redkite/.gradle/caches/transforms-3/c5c5fc30c4fb88a7671548ef934969e6/transformed/emoji2-1.2.0/AndroidManifest.xml:29:13-31:52
+58                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+58-->[androidx.emoji2:emoji2:1.2.0] /home/redkite/.gradle/caches/transforms-3/c5c5fc30c4fb88a7671548ef934969e6/transformed/emoji2-1.2.0/AndroidManifest.xml:30:17-75
+59                android:value="androidx.startup" />
+59-->[androidx.emoji2:emoji2:1.2.0] /home/redkite/.gradle/caches/transforms-3/c5c5fc30c4fb88a7671548ef934969e6/transformed/emoji2-1.2.0/AndroidManifest.xml:31:17-49
+60            <meta-data
+60-->[androidx.lifecycle:lifecycle-process:2.4.1] /home/redkite/.gradle/caches/transforms-3/7be5242788ce31e63303a8b1aee7a69e/transformed/lifecycle-process-2.4.1/AndroidManifest.xml:31:13-33:52
+61                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+61-->[androidx.lifecycle:lifecycle-process:2.4.1] /home/redkite/.gradle/caches/transforms-3/7be5242788ce31e63303a8b1aee7a69e/transformed/lifecycle-process-2.4.1/AndroidManifest.xml:32:17-78
+62                android:value="androidx.startup" />
+62-->[androidx.lifecycle:lifecycle-process:2.4.1] /home/redkite/.gradle/caches/transforms-3/7be5242788ce31e63303a8b1aee7a69e/transformed/lifecycle-process-2.4.1/AndroidManifest.xml:33:17-49
+63        </provider>
+64    </application>
+65
+66</manifest>

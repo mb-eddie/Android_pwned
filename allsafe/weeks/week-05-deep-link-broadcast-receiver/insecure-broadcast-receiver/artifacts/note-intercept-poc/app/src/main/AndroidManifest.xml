@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:allowBackup="false"
+        android:label="Note Intercept PoC"
+        android:icon="@android:mipmap/sym_def_app_icon"
+        android:theme="@android:style/Theme.Material.Light">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+          This receiver deliberately mirrors the action string AllSafe's
+          InsecureBroadcastReceiver challenge broadcasts to. Because AllSafe
+          resolves targets via queryBroadcastReceivers() on an implicit
+          intent instead of addressing itself explicitly (setPackage) or
+          guarding with a signature permission, ANY app declaring this
+          action in its manifest - like this one - gets the broadcast.
+        -->
+        <receiver
+            android:name=".NoteInterceptReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="infosecadventures.allsafe.action.PROCESS_NOTE" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+</manifest>
