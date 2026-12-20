@@ -1,0 +1,22 @@
+--------- beginning of main
+12-20 08:15:40.618  2075  2262 D ALLSAFE : {
+12-20 08:15:40.618  2075  2262 D ALLSAFE :   "slideshow": {
+12-20 08:15:40.618  2075  2262 D ALLSAFE :     "author": "Yours Truly",
+12-20 08:15:40.618  2075  2262 D ALLSAFE :     "date": "date of publication",
+12-20 08:15:40.618  2075  2262 D ALLSAFE :     "slides": [
+12-20 08:15:40.618  2075  2262 D ALLSAFE :       {
+12-20 08:15:40.618  2075  2262 D ALLSAFE :         "title": "Wake up to WonderWidgets!",
+12-20 08:15:40.618  2075  2262 D ALLSAFE :         "type": "all"
+12-20 08:15:40.618  2075  2262 D ALLSAFE :       },
+12-20 08:15:40.618  2075  2262 D ALLSAFE :       {
+12-20 08:15:40.618  2075  2262 D ALLSAFE :         "items": [
+12-20 08:15:40.618  2075  2262 D ALLSAFE :           "Why <em>WonderWidgets</em> are great",
+12-20 08:15:40.618  2075  2262 D ALLSAFE :           "Who <em>buys</em> WonderWidgets"
+12-20 08:15:40.618  2075  2262 D ALLSAFE :         ],
+12-20 08:15:40.618  2075  2262 D ALLSAFE :         "title": "Overview",
+12-20 08:15:40.618  2075  2262 D ALLSAFE :         "type": "all"
+12-20 08:15:40.618  2075  2262 D ALLSAFE :       }
+12-20 08:15:40.618  2075  2262 D ALLSAFE :     ],
+12-20 08:15:40.618  2075  2262 D ALLSAFE :     "title": "Sample Slide Show"
+12-20 08:15:40.618  2075  2262 D ALLSAFE :   }
+12-20 08:15:40.618  2075  2262 D ALLSAFE : }

@@ -1,0 +1,10 @@
+--------- beginning of main
+12-20 08:15:09.678  2075  2233 D ALLSAFE : <html>
+12-20 08:15:09.678  2075  2233 D ALLSAFE : <head>
+12-20 08:15:09.678  2075  2233 D ALLSAFE :     <title>502 Bad Gateway</title>
+12-20 08:15:09.678  2075  2233 D ALLSAFE : </head>
+12-20 08:15:09.678  2075  2233 D ALLSAFE : <body>
+12-20 08:15:09.678  2075  2233 D ALLSAFE :     <h1>502 Bad Gateway</h1>
+12-20 08:15:09.678  2075  2233 D ALLSAFE :     <p>server closed connection</p>
+12-20 08:15:09.678  2075  2233 D ALLSAFE : </body>
+12-20 08:15:09.678  2075  2233 D ALLSAFE : </html>

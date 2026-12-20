@@ -1,0 +1,66 @@
+# Device, package, APK and tool verification
+Captured (UTC): 2026-12-20T08:17:31Z
+
+$ adb shell getprop ro.product.model ro.build.version.release ro.build.version.sdk ro.product.cpu.abi ro.build.fingerprint
+model=WayDroid x86_64 Device
+release=13
+sdk=33
+abi=x86_64
+fingerprint=waydroid/lineage_waydroid_x86_64/waydroid_x86_64:13/TQ3A.230901.001/eng.aleast.20260927.215901:userdebug/test-keys
+
+$ adb shell pidof infosecadventures.allsafe && adb shell pm path infosecadventures.allsafe
+2075
+package:/data/app/~~XtK5Rq4xGZaWqZg0VeKrpw==/infosecadventures.allsafe-7xJEZoFksfeE1-DKJQnHbA==/base.apk
+
+$ adb shell dumpsys package infosecadventures.allsafe | grep relevant fields
+    codePath=/data/app/~~XtK5Rq4xGZaWqZg0VeKrpw==/infosecadventures.allsafe-7xJEZoFksfeE1-DKJQnHbA==
+    primaryCpuAbi=x86_64
+    versionCode=5 minSdk=23 targetSdk=35
+    versionName=1.5
+    flags=[ DEBUGGABLE HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+    signatures=PackageSignatures{be11d2b version:3, signatures:[b0a325f5], past signatures:[]}
+    pkgFlags=[ DEBUGGABLE HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+        android.permission.READ_EXTERNAL_STORAGE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_INSTALLER_EXEMPT]
+        android.permission.WRITE_EXTERNAL_STORAGE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_INSTALLER_EXEMPT]
+        android.permission.RECORD_AUDIO: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+
+$ sha256sum original.apk patched.apk
+d6792d6634a033f048f935f1269179d3c27b859c4c34b1e9e5b008a88375efd9  /home/redkite/Androidpen/allsafe/allsafe.apk
+514bceabe063dfe57e6734e1221187af69829ef002b07000530627b7bb04bbff  /home/redkite/Projects/Android_pwned/allsafe/weeks/week-06-webview-certificate-pinning/certificate-pinning-bypass/artifacts/allsafe-patched-certpin-bypass.apk
+
+$ apksigner verify --print-certs (original)
+Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
+Signer #1 certificate SHA-256 digest: b1c87b4883a79ff61f28061df84d2b5cbffe13705a3b59679c3e942cbaadb8ae
+Signer #1 certificate SHA-1 digest: 44a3f4b8ce08e5e6c7daed79948917aa1d4369f7
+Signer #1 certificate MD5 digest: ec2ef3ae0793095b0918e5c4a0d40109
+
+$ apksigner verify --print-certs (patched)
+Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
+Signer #1 certificate SHA-256 digest: c73f0f2d70e3885233ae0ef4a3c42627ef9e82dc3e4ef77b2e361553ce1b9ecb
+Signer #1 certificate SHA-1 digest: b1712cdd20ba463867ba77673f0814c71961fffa
+Signer #1 certificate MD5 digest: ff3558caf28e6a8e91ef3111c6e89cfc
+
+$ apksigner verify --verbose (patched)
+Verifies
+Verified using v1 scheme (JAR signing): true
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+
+## Tool versions
+Waydroid: 1.6.3
+apktool: 2.7.0-dirty
+jadx: 1.5.7
+smali: smali 2.5.2.git2771eae-debian (http://smali.org)
+mitmproxy: Mitmproxy: 12.3.1
+frida CLI: 17.27.6
+apksigner: 0.9
+python3: Python 3.14.10
+
+## Unprivileged shell / root probe (appended 2026-12-20T08:20:54Z)
+$ adb shell "id; getprop ro.debuggable; command -v su || echo no-su; which frida-server 2>/dev/null || echo no-frida-server"
+uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs)
+0
+no-su
+no-frida-server

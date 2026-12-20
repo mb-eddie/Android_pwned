@@ -36,7 +36,7 @@ All testing is performed **only** against intentionally vulnerable applications 
 | 03 | SQL Injection · PIN Bypass | CODE / AUTH | [week-03](allsafe/weeks/week-03-sql-injection-pin-bypass/) | – | – | ✅  |
 | 04 | Root Detection · Secure Flag Bypass | RESILIENCE / PLATFORM | [week-04](allsafe/weeks/week-04-root-detection-secure-flag-bypass/) | – | – | ✅ |
 | 05 | Deep Link Exploitation · Insecure Broadcast Receiver | PLATFORM | [week-05](allsafe/weeks/week-05-deep-link-broadcast-receiver/) | – | – | ✅ |
-| 06 | Vulnerable WebView · Certificate Pinning Bypass | PLATFORM / NETWORK | [week-06](allsafe/weeks/week-06-webview-certificate-pinning/) | – | – | 🟨 |
+| 06 | Vulnerable WebView · Certificate Pinning Bypass | PLATFORM / NETWORK | [week-06](allsafe/weeks/week-06-webview-certificate-pinning/) | – | – | ✅ |
 | 07 | Weak Cryptography · Insecure Service | CRYPTO / PLATFORM | [week-07](allsafe/weeks/week-07-weak-cryptography-insecure-service/) | – | – | ⬜ |
 | 08 | Object Serialization · Insecure Content Providers | CODE / PLATFORM | [week-08](allsafe/weeks/week-08-object-serialization-insecure-providers/) | – | – | ⬜ |
 | 09 | Arbitrary Code Execution · Native Library Analysis | CODE / RESILIENCE | [week-09](allsafe/weeks/week-09-arbitrary-code-execution-native-library/) | – | – | ⬜ |

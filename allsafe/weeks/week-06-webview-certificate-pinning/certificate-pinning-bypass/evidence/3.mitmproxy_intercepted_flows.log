@@ -1,0 +1,174 @@
+[TLS] SNI=httpbin.io
+
+===== 2026-12-20T08:14:26.973959+00:00 INTERCEPTED REQUEST =====
+GET https://httpbin.io443/json
+Client: ('192.168.240.112', 51922)
+HTTP/HTTP/1.1
+Host: httpbin.io
+Connection: Keep-Alive
+Accept-Encoding: gzip
+User-Agent: okhttp/4.9.0
+===== INTERCEPTED RESPONSE =====
+Status: 200 OK
+Access-Control-Allow-Credentials: true
+Access-Control-Allow-Origin: *
+Content-Type: application/json; charset=utf-8
+Date: Sun, 20 Dec 2026 08:14:27 GMT
+Content-Length: 421
+
+----- Response body -----
+{
+  "slideshow": {
+    "author": "Yours Truly",
+    "date": "date of publication",
+    "slides": [
+      {
+        "title": "Wake up to WonderWidgets!",
+        "type": "all"
+      },
+      {
+        "items": [
+          "Why <em>WonderWidgets</em> are great",
+          "Who <em>buys</em> WonderWidgets"
+        ],
+        "title": "Overview",
+        "type": "all"
+      }
+    ],
+    "title": "Sample Slide Show"
+  }
+}
+
+[TLS] SNI=httpbin.io
+
+===== 2026-12-20T08:14:59.636273+00:00 INTERCEPTED REQUEST =====
+GET https://httpbin.io443/json
+Client: ('192.168.240.112', 40604)
+HTTP/HTTP/1.1
+Host: httpbin.io
+Connection: Keep-Alive
+Accept-Encoding: gzip
+User-Agent: okhttp/4.9.0
+===== INTERCEPTED RESPONSE =====
+Status: 200 OK
+Access-Control-Allow-Credentials: true
+Access-Control-Allow-Origin: *
+Content-Type: application/json; charset=utf-8
+Date: Sun, 20 Dec 2026 08:14:59 GMT
+Content-Length: 421
+
+----- Response body -----
+{
+  "slideshow": {
+    "author": "Yours Truly",
+    "date": "date of publication",
+    "slides": [
+      {
+        "title": "Wake up to WonderWidgets!",
+        "type": "all"
+      },
+      {
+        "items": [
+          "Why <em>WonderWidgets</em> are great",
+          "Who <em>buys</em> WonderWidgets"
+        ],
+        "title": "Overview",
+        "type": "all"
+      }
+    ],
+    "title": "Sample Slide Show"
+  }
+}
+
+[TLS] SNI=httpbin.io
+
+===== 2026-12-20T08:15:09.593782+00:00 INTERCEPTED REQUEST =====
+GET https://httpbin.io443/json
+Client: ('192.168.240.112', 57604)
+HTTP/HTTP/1.1
+Host: httpbin.io
+Connection: Keep-Alive
+Accept-Encoding: gzip
+User-Agent: okhttp/4.9.0
+[TLS] SNI=httpbin.io
+
+===== 2026-12-20T08:15:24.585843+00:00 INTERCEPTED REQUEST =====
+GET https://httpbin.io443/json
+Client: ('192.168.240.112', 54518)
+HTTP/HTTP/1.1
+Host: httpbin.io
+Connection: Keep-Alive
+Accept-Encoding: gzip
+User-Agent: okhttp/4.9.0
+===== INTERCEPTED RESPONSE =====
+Status: 200 OK
+Access-Control-Allow-Credentials: true
+Access-Control-Allow-Origin: *
+Content-Type: application/json; charset=utf-8
+Date: Sun, 20 Dec 2026 08:15:24 GMT
+Content-Length: 421
+
+----- Response body -----
+{
+  "slideshow": {
+    "author": "Yours Truly",
+    "date": "date of publication",
+    "slides": [
+      {
+        "title": "Wake up to WonderWidgets!",
+        "type": "all"
+      },
+      {
+        "items": [
+          "Why <em>WonderWidgets</em> are great",
+          "Who <em>buys</em> WonderWidgets"
+        ],
+        "title": "Overview",
+        "type": "all"
+      }
+    ],
+    "title": "Sample Slide Show"
+  }
+}
+
+[TLS] SNI=httpbin.io
+
+===== 2026-12-20T08:15:40.380734+00:00 INTERCEPTED REQUEST =====
+GET https://httpbin.io443/json
+Client: ('192.168.240.112', 42472)
+HTTP/HTTP/1.1
+Host: httpbin.io
+Connection: Keep-Alive
+Accept-Encoding: gzip
+User-Agent: okhttp/4.9.0
+===== INTERCEPTED RESPONSE =====
+Status: 200 OK
+Access-Control-Allow-Credentials: true
+Access-Control-Allow-Origin: *
+Content-Type: application/json; charset=utf-8
+Date: Sun, 20 Dec 2026 08:15:40 GMT
+Content-Length: 421
+
+----- Response body -----
+{
+  "slideshow": {
+    "author": "Yours Truly",
+    "date": "date of publication",
+    "slides": [
+      {
+        "title": "Wake up to WonderWidgets!",
+        "type": "all"
+      },
+      {
+        "items": [
+          "Why <em>WonderWidgets</em> are great",
+          "Who <em>buys</em> WonderWidgets"
+        ],
+        "title": "Overview",
+        "type": "all"
+      }
+    ],
+    "title": "Sample Slide Show"
+  }
+}
+

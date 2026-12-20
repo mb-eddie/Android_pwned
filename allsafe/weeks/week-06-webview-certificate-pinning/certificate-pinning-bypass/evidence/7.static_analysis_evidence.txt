@@ -1,0 +1,171 @@
+# Static analysis evidence
+
+## AndroidManifest.xml (apktool-decoded original APK)
+package="infosecadventures.allsafe"
+android:debuggable="true"
+android:networkSecurityConfig="@xml/network_security_config"
+<application ... android:debuggable="true" ... android:networkSecurityConfig="@xml/network_security_config" ...>
+
+## apktool.yml versionInfo / sdkInfo (original APK)
+versionName: '1.5'
+versionCode: '5'
+minSdkVersion: '23'
+targetSdkVersion: '35'
+
+## res/xml/network_security_config.xml (original APK)
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">infosecadventures.io</domain>
+    </domain-config>
+</network-security-config>
+
+## Decompiled: infosecadventures.allsafe.challenges.CertificatePinning (jadx)
+package infosecadventures.allsafe.challenges;
+
+import android.os.Bundle;
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
+import androidx.fragment.app.Fragment;
+import infosecadventures.allsafe.R;
+import infosecadventures.allsafe.utils.SnackUtil;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+import okhttp3.Call;
+import okhttp3.Callback;
+import okhttp3.CertificatePinner;
+import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.Response;
+import okhttp3.ResponseBody;
+
+/* JADX INFO: loaded from: classes4.dex */
+public class CertificatePinning extends Fragment {
+    private static final String INVALID_HASH = "sha256/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    private final List<String> hashes = new ArrayList();
+
+    @Override // androidx.fragment.app.Fragment
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        View view = inflater.inflate(R.layout.fragment_certificate_pinning, container, false);
+        setHasOptionsMenu(true);
+        extractPeerCertificateChain();
+        Button test = (Button) view.findViewById(R.id.execute);
+        test.setOnClickListener(new View.OnClickListener() { // from class: infosecadventures.allsafe.challenges.CertificatePinning$$ExternalSyntheticLambda0
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view2) {
+                this.f$0.lambda$onCreateView$0(view2);
+            }
+        });
+        return view;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$onCreateView$0(View v) {
+        CertificatePinner.Builder certificatePinner = new CertificatePinner.Builder();
+        for (String hash : this.hashes) {
+            Log.d("ALLSAFE", hash);
+            certificatePinner.add("httpbin.io", hash);
+        }
+        OkHttpClient okHttpClient = new OkHttpClient.Builder().certificatePinner(certificatePinner.build()).build();
+        Request request = new Request.Builder().url("https://httpbin.io/json").build();
+        okHttpClient.newCall(request).enqueue(new AnonymousClass1());
+    }
+
+    /* JADX INFO: renamed from: infosecadventures.allsafe.challenges.CertificatePinning$1, reason: invalid class name */
+    class AnonymousClass1 implements Callback {
+        AnonymousClass1() {
+        }
+
+        @Override // okhttp3.Callback
+        public void onFailure(Call call, IOException e) {
+            final String message = e.getMessage();
+            Log.d("ALLSAFE", message != null ? message : "IOException with no message");
+            if (CertificatePinning.this.getActivity() != null) {
+                CertificatePinning.this.requireActivity().runOnUiThread(new Runnable() { // from class: infosecadventures.allsafe.challenges.CertificatePinning$1$$ExternalSyntheticLambda0
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        this.f$0.lambda$onFailure$0(message);
+                    }
+                });
+            }
+        }
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$onFailure$0(String message) {
+            SnackUtil.INSTANCE.simpleMessage(CertificatePinning.this.requireActivity(), message != null ? message : "Connection failed!");
+        }
+
+        @Override // okhttp3.Callback
+        public void onResponse(Call call, final Response response) throws IOException {
+            Log.d("ALLSAFE", ((ResponseBody) Objects.requireNonNull(response.body())).string());
+            if (CertificatePinning.this.getActivity() != null) {
+                CertificatePinning.this.requireActivity().runOnUiThread(new Runnable() { // from class: infosecadventures.allsafe.challenges.CertificatePinning$1$$ExternalSyntheticLambda1
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        this.f$0.lambda$onResponse$1(response);
+                    }
+                });
+            }
+        }
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$onResponse$1(Response response) {
+            if (response.isSuccessful()) {
+                SnackUtil.INSTANCE.simpleMessage(CertificatePinning.this.requireActivity(), "Successful connection over HTTPS!");
+            }
+        }
+    }
+
+    private void extractPeerCertificateChain() {
+        OkHttpClient okHttpClient = new OkHttpClient.Builder().certificatePinner(new CertificatePinner.Builder().add("httpbin.io", INVALID_HASH).build()).build();
+        Request request = new Request.Builder().url("https://httpbin.io/json").build();
+        okHttpClient.newCall(request).enqueue(new AnonymousClass2());
+    }
+
+    /* JADX INFO: renamed from: infosecadventures.allsafe.challenges.CertificatePinning$2, reason: invalid class name */
+    class AnonymousClass2 implements Callback {
+        AnonymousClass2() {
+        }
+
+        @Override // okhttp3.Callback
+        public void onFailure(Call call, final IOException e) {
+            if (CertificatePinning.this.getActivity() != null) {
+                CertificatePinning.this.requireActivity().runOnUiThread(new Runnable() { // from class: infosecadventures.allsafe.challenges.CertificatePinning$2$$ExternalSyntheticLambda0
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        this.f$0.lambda$onFailure$0(e);
+                    }
+                });
+            }
+        }
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$onFailure$0(IOException e) {
+            String message = e.getMessage();
+            if (message != null) {
+                CertificatePinning.this.hashes.clear();
+                String[] lines = message.split(System.getProperty("line.separator"));
+                for (String line : lines) {
+                    if (!line.trim().equals(CertificatePinning.INVALID_HASH) && line.trim().startsWith("sha256")) {
+                        String pin = line.trim().split(":")[0].trim();
+                        CertificatePinning.this.hashes.add(pin);
+                    }
+                }
+            }
+        }
+
+        @Override // okhttp3.Callback
+        public void onResponse(Call call, Response response) {
+        }
+    }
+}
+
+## OkHttp version / pinner target
+- User-Agent observed in intercepted flows: okhttp/4.9.0
+- Enforcement method in smali_classes7/okhttp3/CertificatePinner.smali: check$okhttp(Ljava/lang/String;Lkotlin/jvm/functions/Function0;)V
+- Platform trust manager: smali_classes7/okhttp3/internal/platform/Platform.smali: platformTrustManager()Ljavax/net/ssl/X509TrustManager;

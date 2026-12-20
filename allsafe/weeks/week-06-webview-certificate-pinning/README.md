@@ -10,3 +10,5 @@
 - Medium:
 
 ## Weekly notes
+
+- Publishing drafts: [LinkedIn post](certificate-pinning-bypass/publishing/linkedin-post.md) · [Medium article](certificate-pinning-bypass/publishing/medium-article.md)
